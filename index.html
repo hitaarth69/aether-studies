@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ÆTHER · The Grand Compendium (All 7 Pillars)</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ---------- RESET & BASE ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #080C14;
+            color: #F0ECE3;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* ---------- CANVAS BACKGROUND ---------- */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ---------- APP CONTAINER ---------- */
+        .app {
+            position: relative;
+            z-index: 10;
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 2rem 3rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ---------- NAVBAR ---------- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0 2rem 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            letter-spacing: 4px;
+            background: linear-gradient(135deg, #D4AF37 0%, #F6E27A 50%, #D4AF37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            font-weight: 400;
+            font-size: 0.8rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #8892B0;
+        }
+        .nav-links span {
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 5px;
+            transition: 0.3s;
+        }
+        .nav-links span:hover {
+            color: #D4AF37;
+        }
+        .nav-links span.active {
+            color: #F0ECE3;
+            border-bottom-color: #D4AF37;
+        }
+        .topic-counter {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.7rem;
+            color: #5A6488;
+            background: rgba(255,255,255,0.03);
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* ---------- HERO ---------- */
+        .hero {
+            padding: 2rem 0 1.5rem 0;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            padding: 0.3rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #D4AF37;
+            margin-bottom: 1rem;
+            backdrop-filter: blur(4px);
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            line-height: 1.1;
+            margin-bottom: 0.8rem;
+        }
+        .hero h1 .gold-text {
+            background: linear-gradient(135deg, #D4AF37, #FFE57A);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            color: #8892B0;
+            max-width: 600px;
+            line-height: 1.7;
+            font-weight: 300;
+            margin-bottom: 2rem;
+        }
+
+        /* ---------- SEARCH ---------- */
+        .search-wrapper {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 0.3rem 0.3rem 0.3rem 2rem;
+            max-width: 650px;
+            transition: all 0.4s ease;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+            position: relative;
+        }
+        .search-wrapper:focus-within {
+            border-color: rgba(212, 175, 55, 0.4);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(212, 175, 55, 0.05);
+        }
+        .search-wrapper input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 1rem 0;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            color: #F0ECE3;
+            outline: none;
+        }
+        .search-wrapper input::placeholder {
+            color: #5A6488;
+            font-weight: 300;
+        }
+        .search-wrapper button {
+            background: linear-gradient(135deg, #D4AF37, #B8962E);
+            border: none;
+            color: #080C14;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 0.8rem 2rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+            letter-spacing: 1px;
+            font-family: 'Inter', sans-serif;
+            white-space: nowrap;
+        }
+        .search-wrapper button:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+        .search-dropdown {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            right: 0;
+            background: rgba(12, 16, 28, 0.98);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 16px;
+            padding: 0.5rem;
+            max-height: 300px;
+            overflow-y: auto;
+            display: none;
+            z-index: 100;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+        }
+        .search-dropdown.active {
+            display: block;
+        }
+        .search-dropdown .result-item {
+            padding: 0.8rem 1.2rem;
+            border-radius: 10px;
+            cursor: pointer;
+            color: #CCD6F6;
+            transition: 0.2s;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+        }
+        .search-dropdown .result-item:hover {
+            background: rgba(212, 175, 55, 0.1);
+            color: #D4AF37;
+        }
+        .search-dropdown .result-item small {
+            color: #5A6488;
+            font-size: 0.7rem;
+            margin-left: 10px;
+        }
+
+        /* ---------- CURRICULUM GRID ---------- */
+        .curriculum {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+        }
+        .level-header {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 2.5rem 0 1.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .level-header .badge {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.7rem;
+            background: rgba(212, 175, 55, 0.15);
+            padding: 0.2rem 1rem;
+            border-radius: 50px;
+            color: #D4AF37;
+            letter-spacing: 1px;
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 1.8rem;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            min-height: 160px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 20%, rgba(212, 175, 55, 0.05), transparent 70%);
+            opacity: 0;
+            transition: 0.6s;
+            pointer-events: none;
+        }
+        .glass-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(212, 175, 55, 0.25);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+            background: rgba(255, 255, 255, 0.07);
+        }
+        .glass-card:hover::before {
+            opacity: 1;
+        }
+        .glass-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+            color: #F0ECE3;
+            line-height: 1.3;
+        }
+        .glass-card p {
+            color: #8892B0;
+            font-size: 0.8rem;
+            line-height: 1.5;
+            font-weight: 300;
+        }
+        .glass-card .card-tag {
+            font-size: 0.55rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #D4AF37;
+            background: rgba(212, 175, 55, 0.1);
+            padding: 0.2rem 0.8rem;
+            border-radius: 50px;
+            width: fit-content;
+            margin-bottom: 0.8rem;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+        .glass-card.hidden {
+            display: none;
+        }
+
+        /* ---------- DETAIL MODAL ---------- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            z-index: 999;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            animation: fadeIn 0.3s ease;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal-box {
+            background: rgba(12, 16, 28, 0.98);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 32px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 85vh;
+            padding: 2.5rem;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 50px 100px rgba(0,0,0,0.8);
+            animation: slideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .modal-close {
+            position: sticky;
+            top: 0;
+            float: right;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #8892B0;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+            margin-bottom: 1rem;
+        }
+        .modal-close:hover {
+            background: rgba(212, 175, 55, 0.2);
+            color: #D4AF37;
+            border-color: #D4AF37;
+        }
+        .modal-box h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #F0ECE3;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            padding-bottom: 1rem;
+        }
+        .modal-box .content {
+            color: #CCD6F6;
+            font-size: 1rem;
+            line-height: 1.9;
+            font-weight: 300;
+            white-space: pre-wrap;
+        }
+        .modal-box .content p {
+            margin-bottom: 1rem;
+        }
+        .modal-box .loading-spinner {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 200px;
+            color: #D4AF37;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .modal-box .loading-spinner .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(212, 175, 55, 0.1);
+            border-top: 3px solid #D4AF37;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        .modal-box .fallback-note {
+            background: rgba(212, 175, 55, 0.05);
+            border-left: 3px solid #D4AF37;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+            color: #8892B0;
+            font-size: 0.9rem;
+        }
+
+        /* ---------- FOOTER ---------- */
+        .footer {
+            margin-top: 5rem;
+            padding: 2rem 0 1rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: #3A4466;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .footer span {
+            color: #D4AF37;
+        }
+
+        /* ---------- ANIMATIONS ---------- */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from { transform: translateY(40px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 768px) {
+            .app { padding: 1.5rem; }
+            .navbar { flex-direction: column; align-items: flex-start; }
+            .nav-links { gap: 1rem; flex-wrap: wrap; }
+            .search-wrapper { max-width: 100%; flex-direction: column; background: rgba(255,255,255,0.02); padding: 0.3rem; }
+            .search-wrapper input { padding: 1rem; width: 100%; }
+            .search-wrapper button { width: 100%; border-radius: 12px; padding: 0.8rem; }
+            .modal-box { padding: 1.5rem; margin: 1rem; }
+            .modal-box h2 { font-size: 1.8rem; }
+            .level-header { font-size: 1.4rem; }
+            .card-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CANVAS BACKGROUND -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- MAIN APP -->
+    <div class="app">
+
+        <!-- NAVBAR -->
+        <nav class="navbar">
+            <div class="logo">ÆTHER</div>
+            <div class="nav-links">
+                <span class="active" data-filter="all">All Topics</span>
+                <span data-filter="econ">Economics</span>
+                <span data-filter="commerce">Commerce</span>
+                <span data-filter="finance">Finance</span>
+            </div>
+            <div class="topic-counter" id="topicCounter">Loading...</div>
+        </nav>
+
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-badge">✦ All 7 Pillars · College-Level</div>
+            <h1>
+                <span class="gold-text">Every</span> Pillar of<br>
+                <span class="gold-text">Wealth</span> & <span class="gold-text">Trade</span>
+            </h1>
+            <p>Micro, Macro, Finance, Commerce, Banking, Trade & Personal Money. Over 90 concepts from beginner to frontier.</p>
+
+            <!-- SEARCH -->
+            <div class="search-wrapper">
+                <input type="text" id="searchInput" placeholder="Search any concept... e.g., 'Game Theory', 'CAPM', 'Arbitrage'">
+                <button id="searchBtn">Search →</button>
+                <div class="search-dropdown" id="searchDropdown"></div>
+            </div>
+        </section>
+
+        <!-- CURRICULUM -->
+        <section class="curriculum" id="curriculumContainer">
+            <!-- JS will render content here -->
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div>ÆTHER · 7 Pillars Edition · A portfolio project.</div>
+            <div>Powered by <span>Wikipedia</span> & local fallback knowledge · 90+ concepts.</div>
+        </footer>
+    </div>
+
+    <!-- DETAIL MODAL -->
+    <div class="modal-overlay" id="detailModal">
+        <div class="modal-box">
+            <button class="modal-close" id="modalCloseBtn">✕</button>
+            <div id="modalContent">
+                <div class="loading-spinner">
+                    <div class="spinner"></div>
+                    <span>Summoning knowledge...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // 1. EXOTIC CANVAS BACKGROUND
+        // ============================================================
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let w, h;
+        const resizeCanvas = () => {
+            w = canvas.width = window.innerWidth;
+            h = canvas.height = window.innerHeight;
+        };
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const orbs = [];
+        const colors = [
+            { r: 212, g: 175, b: 55 }, { r: 0, g: 229, b: 160 }, { r: 120, g: 80, b: 200 }
+        ];
+        for (let i = 0; i < 20; i++) {
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            orbs.push({
+                x: Math.random() * w,
+                y: Math.random() * h,
+                radius: Math.random() * 140 + 50,
+                speedX: (Math.random() - 0.5) * 0.25,
+                speedY: (Math.random() - 0.5) * 0.25,
+                color: color,
+                opacity: Math.random() * 0.12 + 0.03,
+                pulse: Math.random() * Math.PI * 2,
+            });
+        }
+
+        function drawOrbs() {
+            ctx.clearRect(0, 0, w, h);
+            const grad = ctx.createRadialGradient(w * 0.5, h * 0.4, 0, w * 0.5, h * 0.4, w * 0.8);
+            grad.addColorStop(0, '#141C2B');
+            grad.addColorStop(1, '#080C14');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, w, h);
+
+            orbs.forEach(orb => {
+                orb.x += orb.speedX;
+                orb.y += orb.speedY;
+                orb.pulse += 0.005;
+                if (orb.x < -orb.radius) orb.x = w + orb.radius;
+                if (orb.x > w + orb.radius) orb.x = -orb.radius;
+                if (orb.y < -orb.radius) orb.y = h + orb.radius;
+                if (orb.y > h + orb.radius) orb.y = -orb.radius;
+
+                const gradient = ctx.createRadialGradient(orb.x, orb.y, 0, orb.x, orb.y, orb.radius);
+                const pulseFactor = 0.8 + 0.2 * Math.sin(orb.pulse);
+                const { r, g, b } = orb.color;
+                const baseOpacity = orb.opacity * pulseFactor;
+                gradient.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${baseOpacity * 2})`);
+                gradient.addColorStop(0.5, `rgba(${r}, ${g}, ${b}, ${baseOpacity * 0.6})`);
+                gradient.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+                ctx.beginPath();
+                ctx.arc(orb.x, orb.y, orb.radius, 0, Math.PI * 2);
+                ctx.fillStyle = gradient;
+                ctx.fill();
+                ctx.beginPath();
+                ctx.arc(orb.x, orb.y, orb.radius * 0.05, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${baseOpacity * 3})`;
+                ctx.fill();
+            });
+            requestAnimationFrame(drawOrbs);
+        }
+        drawOrbs();
+
+        // ============================================================
+        // 2. THE COMPLETE CURRICULUM (ALL 7 PILLARS - 90+ TOPICS)
+        // ============================================================
+        const curriculumData = [{
+            level: "Beginner",
+            badge: "Foundations",
+            topics: [
+                { title: "Barter", desc: "The direct exchange of goods without money. Requires a double coincidence of wants.", categories: ['general', 'commerce'] },
+                { title: "Money", desc: "A medium of exchange, unit of account, store of value, and standard of deferred payment.", categories: ['general', 'commerce', 'finance'] },
+                { title: "Supply and Demand", desc: "The fundamental model where price is determined by the intersection of quantity supplied and demanded.", categories: ['econ'] },
+                { title: "Opportunity Cost", desc: "The value of the next best alternative given up when making a choice. The true cost of any decision.", categories: ['general', 'econ'] },
+                { title: "Monopolistic Competition", desc: "A market structure with many firms selling differentiated products (e.g., restaurants, clothing brands).", categories: ['econ', 'commerce'] },
+                { title: "Law of Diminishing Returns", desc: "Adding more of one input (e.g., labor) to fixed inputs eventually yields lower per-unit output.", categories: ['econ'] },
+                { title: "Inflation", desc: "The sustained rise in the general price level, eroding purchasing power over time.", categories: ['econ', 'finance'] },
+                { title: "Gross Domestic Product (GDP)", desc: "The total market value of all final goods and services produced within a country in a year.", categories: ['econ'] },
+                { title: "Unemployment", desc: "The condition of actively seeking work but being unable to find employment.", categories: ['econ'] },
+                { title: "Business Cycle", desc: "The natural expansion and contraction of economic growth over time (Boom, Recession, Recovery).", categories: ['econ'] },
+                { title: "Budgeting", desc: "The process of creating a plan to allocate income toward expenses, savings, and debt repayment.", categories: ['finance', 'commerce'] },
+                { title: "Credit and Debt", desc: "Borrowing funds with a promise of repayment. Managed well, it builds wealth; mismanaged, it destroys it.", categories: ['finance'] },
+                { title: "Compound Interest", desc: "Interest on interest. The most powerful force in wealth accumulation over long time horizons.", categories: ['finance'] },
+                { title: "Emergency Fund", desc: "A cash reserve set aside for unexpected expenses (job loss, medical bills) to avoid falling into debt.", categories: ['finance'] },
+                { title: "Insurance", desc: "A contract pooling risk. Individuals pay premiums to protect against catastrophic financial loss (health, auto, life).", categories: ['finance'] },
+                { title: "Taxation", desc: "Compulsory contributions to state revenue. Includes income tax, sales tax, and capital gains tax.", categories: ['finance', 'econ'] },
+                { title: "Stocks / Equities", desc: "Shares of ownership in a corporation. Shareholders profit via dividends and capital appreciation.", categories: ['finance'] },
+                { title: "Bonds / Fixed Income", desc: "Debt securities where an investor lends money to an entity (government/corp) for fixed interest payments.", categories: ['finance'] },
+                { title: "Consumer Behavior", desc: "The study of how individuals make decisions to spend their resources on consumption-related items.", categories: ['commerce'] },
+                { title: "Branding & Brand Equity", desc: "The value added to a product by its brand name. Drives customer loyalty and premium pricing.", categories: ['commerce'] },
+                { title: "Commercial vs Investment Banks", desc: "Commercial banks handle deposits/loans for individuals; Investment banks deal with capital markets and M&A.", categories: ['finance', 'commerce'] },
+                { title: "Credit Unions", desc: "Member-owned, non-profit financial cooperatives that offer banking services to their members.", categories: ['finance'] },
+            ]
+        }, {
+            level: "Intermediate",
+            badge: "Applied Theory & Practice",
+            topics: [
+                { title: "Elasticity (Economics)", desc: "Measures the responsiveness of demand or supply to changes in price, income, or other factors.", categories: ['econ'] },
+                { title: "Marginal Utility", desc: "The additional satisfaction gained from consuming one more unit of a good or service.", categories: ['econ'] },
+                { title: "Monopoly", desc: "A market with a single seller dominating, facing no competition, leading to higher prices and lower output.", categories: ['econ', 'commerce'] },
+                { title: "Oligopoly", desc: "A market dominated by a few large firms (e.g., airlines, telecom), often engaging in strategic behavior.", categories: ['econ', 'commerce'] },
+                { title: "Perfect Competition", desc: "A theoretical market with many buyers/sellers, identical products, and free entry, leading to price-taking behavior.", categories: ['econ'] },
+                { title: "Economies of Scale", desc: "Cost advantages realized by firms when production becomes efficient, lowering the average cost per unit.", categories: ['econ', 'commerce'] },
+                { title: "Production Possibility Frontier (PPF)", desc: "A curve showing the maximum possible output combinations of two goods given finite resources.", categories: ['econ'] },
+                { title: "Externalities", desc: "The positive or negative side effects of production/consumption on third parties (e.g., pollution, education).", categories: ['econ'] },
+                { title: "Price Discrimination", desc: "Charging different prices to different customers for the same product (student discounts, airline pricing).", categories: ['econ', 'commerce'] },
+                { title: "Sunk Cost Fallacy", desc: "The psychological tendency to continue investing in something due to past costs, ignoring future viability.", categories: ['econ'] },
+                { title: "Aggregate Demand & Supply", desc: "The total demand and total supply in an economy. The AD-AS model explains price levels and output.", categories: ['econ'] },
+                { title: "Stagflation", desc: "A toxic combination of stagnant economic growth, high unemployment, and high inflation (1970s oil crisis).", categories: ['econ'] },
+                { title: "Phillips Curve", desc: "The inverse relationship between inflation and unemployment in the short run (trade-off).", categories: ['econ'] },
+                { title: "Multiplier Effect", desc: "An initial injection of spending (e.g., government) leads to a larger final increase in GDP.", categories: ['econ'] },
+                { title: "Fiscal Policy", desc: "Government adjustments to taxation and public spending to influence the economy.", categories: ['econ'] },
+                { title: "Monetary Policy", desc: "Central bank actions managing money supply and interest rates to achieve macroeconomic goals.", categories: ['econ', 'finance'] },
+                { title: "Central Bank", desc: "The institution overseeing monetary policy, currency issuance, and banking system stability (e.g., Fed, ECB).", categories: ['econ', 'finance'] },
+                { title: "Balance Sheet", desc: "A financial snapshot of a company's assets, liabilities, and shareholders' equity at a specific date.", categories: ['finance', 'commerce'] },
+                { title: "Income Statement", desc: "A report showing a company's revenues, expenses, and profitability over a period.", categories: ['finance', 'commerce'] },
+                { title: "Mortgages", desc: "A loan used to purchase real estate, where the property serves as collateral. Involves principal, interest, and amortization.", categories: ['finance'] },
+                { title: "Net Worth & Cash Flow", desc: "Net worth is assets minus liabilities. Cash flow is the net amount of cash moving in and out of your accounts.", categories: ['finance'] },
+                { title: "Dividend Policy", desc: "A company's strategy for distributing profits to shareholders via dividends or reinvesting them in the business.", categories: ['finance'] },
+                { title: "Market Capitalization", desc: "The total market value of a company's outstanding shares (Stock Price × Shares Outstanding).", categories: ['finance'] },
+                { title: "Book Value vs. Market Value", desc: "Book value is net asset value on the balance sheet. Market value is the current stock price, reflecting future potential.", categories: ['finance'] },
+                { title: "Marketing Mix (4Ps)", desc: "The foundational framework of Product, Price, Place, and Promotion used in marketing strategy.", categories: ['commerce'] },
+                { title: "E-commerce & Digital Commerce", desc: "Buying and selling goods/services using the internet (e.g., Amazon, Shopify, Dropshipping).", categories: ['commerce'] },
+                { title: "Retail Management", desc: "The process of running brick-and-mortar or online stores, focusing on inventory, customer service, and sales.", categories: ['commerce'] },
+                { title: "Distribution Channels", desc: "The path a product takes from manufacturer to consumer (e.g., wholesaler, retailer, distributor).", categories: ['commerce'] },
+                { title: "Franchising", desc: "A business model where a franchisor licenses its brand and operating model to franchisees (e.g., McDonald's).", categories: ['commerce'] },
+                { title: "International Trade", desc: "The exchange of capital, goods, and services across international borders.", categories: ['commerce', 'econ'] },
+                { title: "Tariff", desc: "A tax imposed on imported goods, used to protect domestic industries or generate revenue.", categories: ['commerce', 'econ'] },
+                { title: "Exchange Rate", desc: "The rate at which one currency can be exchanged for another, influencing trade and investment flows.", categories: ['commerce', 'finance'] },
+                { title: "Comparative Advantage", desc: "The ability of a country to produce a good at a lower opportunity cost than others. The engine of international trade.", categories: ['econ', 'commerce'] },
+                { title: "Absolute Advantage", desc: "The ability of a country to produce more of a good using the same amount of resources as others.", categories: ['econ', 'commerce'] },
+                { title: "World Trade Organization (WTO)", desc: "The international body that regulates trade between nations, resolving disputes and setting trade rules.", categories: ['commerce', 'econ'] },
+                { title: "Free Trade vs. Protectionism", desc: "Free trade advocates open borders. Protectionism uses tariffs and quotas to shield domestic industries.", categories: ['commerce', 'econ'] },
+                { title: "Fractional Reserve Banking", desc: "A system where banks hold only a fraction of deposits as reserves and lend out the rest, creating money.", categories: ['finance', 'econ'] },
+                { title: "Money Multiplier", desc: "The amount of money the banking system creates from each dollar of reserves (1 / Reserve Ratio).", categories: ['finance', 'econ'] },
+                { title: "Cryptocurrency & Blockchain", desc: "Decentralized digital currencies using blockchain technology. Examples: Bitcoin, Ethereum, DeFi.", categories: ['finance', 'commerce'] },
+            ]
+        }, {
+            level: "Advanced",
+            badge: "Frontier & Specialized",
+            topics: [
+                { title: "Public Goods & Market Failure", desc: "Goods that are non-excludable and non-rivalrous (defense, roads) leading to market inefficiency.", categories: ['econ'] },
+                { title: "Quantitative Easing", desc: "A monetary policy where a central bank buys long-term securities to inject liquidity and lower rates.", categories: ['econ', 'finance'] },
+                { title: "Liquidity Trap", desc: "A situation where interest rates are near zero and monetary policy becomes ineffective, as people hoard cash.", categories: ['econ'] },
+                { title: "Purchasing Power Parity (PPP)", desc: "An economic theory that exchange rates should adjust so that identical goods cost the same in different countries.", categories: ['econ', 'finance'] },
+                { title: "Balance of Payments", desc: "A record of all economic transactions between a country and the rest of the world (current + capital accounts).", categories: ['econ'] },
+                { title: "Game Theory", desc: "The study of strategic decision-making where outcomes depend on the actions of multiple rational players.", categories: ['econ'] },
+                { title: "Nash Equilibrium", desc: "A stable state in game theory where no player can benefit by changing their strategy if others keep theirs unchanged.", categories: ['econ'] },
+                { title: "Behavioral Economics", desc: "The study of psychological, social, and emotional factors on economic decisions (nudges, biases).", categories: ['econ'] },
+                { title: "Efficient Market Hypothesis", desc: "The theory that asset prices fully reflect all available information, making above-market returns impossible.", categories: ['finance', 'econ'] },
+                { title: "Capital Asset Pricing Model (CAPM)", desc: "A model linking expected return with systematic risk (beta), used to price risky securities.", categories: ['finance'] },
+                { title: "Arbitrage", desc: "Simultaneous buying/selling in different markets to profit from price discrepancies, ensuring market efficiency.", categories: ['finance'] },
+                { title: "Futures Contract", desc: "A legal agreement to buy/sell an asset at a predetermined price on a specific future date.", categories: ['finance'] },
+                { title: "Options (Finance)", desc: "Contracts giving the right (not obligation) to buy/sell an underlying asset at a set price before a specific date.", categories: ['finance'] },
+                { title: "Mergers and Acquisitions", desc: "The consolidation of companies through various financial transactions, aiming for synergy and growth.", categories: ['commerce', 'finance'] },
+                { title: "Econometrics", desc: "The application of statistical and mathematical models to economic data to test hypotheses.", categories: ['econ'] },
+                { title: "Modern Portfolio Theory (MPT)", desc: "A framework for constructing portfolios to maximize expected return for a given level of risk through diversification.", categories: ['finance'] },
+                { title: "Sharpe Ratio", desc: "A measure of risk-adjusted return, calculated as (Return - Risk-Free Rate) / Standard Deviation of Returns.", categories: ['finance'] },
+                { title: "Hedge Funds", desc: "Alternative investment pools employing complex strategies (leverage, derivatives) to generate high returns.", categories: ['finance'] },
+                { title: "Private Equity & Venture Capital", desc: "Investing in private companies. VC focuses on startups; PE focuses on mature companies.", categories: ['finance', 'commerce'] },
+                { title: "Initial Public Offering (IPO)", desc: "The process by which a private company offers its shares to the public for the first time on a stock exchange.", categories: ['finance', 'commerce'] },
+                { title: "Retirement Accounts (401k/IRA)", desc: "Tax-advantaged investment vehicles designed to facilitate long-term retirement savings.", categories: ['finance'] },
+                { title: "Annuities", desc: "Financial products that provide a guaranteed income stream, typically used for retirement planning.", categories: ['finance'] },
+                { title: "Depreciation", desc: "The accounting method of allocating the cost of a tangible asset over its useful life.", categories: ['finance', 'commerce'] },
+                { title: "Supply Chain Management", desc: "The oversight of materials, information, and finances as they move from supplier to manufacturer to consumer.", categories: ['commerce'] },
+                { title: "Business Ethics & CSR", desc: "Corporate Social Responsibility focuses on businesses' ethical obligations to stakeholders and society.", categories: ['commerce'] },
+                { title: "Organizational Structure", desc: "The hierarchical arrangement of lines of authority, communications, rights, and duties within a company.", categories: ['commerce'] },
+                { title: "Balance of Trade", desc: "The difference between a country's exports and imports (Surplus if exports > imports, Deficit if vice versa).", categories: ['econ', 'commerce'] },
+                { title: "Foreign Direct Investment (FDI)", desc: "An investment made by a firm in one country into business interests located in another country (building factories).", categories: ['commerce', 'econ'] },
+                { title: "Shadow Banking", desc: "Non-bank financial intermediaries that provide services similar to traditional banks but are not regulated.", categories: ['finance'] },
+                { title: "Repo Markets", desc: "Repurchase agreements serve as short-term collateralized lending markets, vital for Wall Street liquidity.", categories: ['finance'] },
+            ]
+        }];
+
+        // ============================================================
+        // 3. EXPANDED COLLEGE-LEVEL FALLBACKS (For the Modal)
+        // ============================================================
+        const EXPANDED_FALLBACKS = {
+            // ---- BEGINNER ----
+            "Barter": "Barter is the direct exchange of goods or services between parties without the use of money. It requires a 'double coincidence of wants'—meaning each party must have what the other desires. While barter was the primary form of trade in ancient economies, it is highly inefficient for large-scale commerce due to the difficulty of storing value and indivisibility of goods. Modern barter still exists in limited forms, such as peer-to-peer trading platforms or corporate barter exchanges, but it is largely obsolete in advanced economies due to the superior efficiency of monetary systems.",
+            "Money": "Money is the lifeblood of modern economies, defined by three core functions: a medium of exchange, a unit of account, and a store of value. Historically, money evolved from commodity money (gold, silver) to representative money (banknotes backed by gold) and finally to fiat money (government-issued currency not backed by a physical commodity). The supply of money is regulated by central banks to manage inflation and stimulate economic growth. Without money, specialization and large-scale trade would be impossible, as it eliminates the inefficiencies of barter by providing a common denominator for value.",
+            "Supply and Demand": "The law of supply and demand is the foundational model of price determination in economics. It states that in a competitive market, the unit price of a good will settle at the equilibrium point where the quantity demanded by consumers equals the quantity supplied by producers. When demand exceeds supply, prices rise, incentivizing producers to increase output. Conversely, when supply exceeds demand, prices fall, incentivizing consumption. This dynamic interaction forms the basis of market economies, guiding resource allocation without the need for central planning.",
+            "Opportunity Cost": "Opportunity cost represents the value of the best alternative foregone when making a decision. It is the true economic cost of any choice, extending beyond mere monetary expenditure. For instance, attending college has an opportunity cost of the income you could have earned working full-time during those years. Understanding opportunity cost is crucial for rational decision-making in both personal finance (budgeting time and money) and corporate strategy (allocating capital to the most profitable projects). It forces decision-makers to consider hidden trade-offs.",
+            "Monopolistic Competition": "Monopolistic competition is a market structure characterized by many firms selling differentiated products that are close substitutes but not identical. Examples include restaurants, clothing brands, and hair salons. Firms in this market have some pricing power because they can differentiate their products through branding, quality, or location. However, the barrier to entry is low, meaning new firms can enter easily, which erodes long-term economic profits. This structure drives innovation and variety for consumers but leads to excess capacity and higher prices than perfect competition.",
+            "Law of Diminishing Returns": "The law of diminishing returns (also called diminishing marginal returns) states that in a production process, as one input variable is increased incrementally while other inputs are held fixed, there will come a point where the resulting additions to output will eventually decline. For example, adding more workers to a factory with a fixed number of machines will eventually cause overcrowding and reduce each worker's productivity. This principle is fundamental to understanding production costs, short-term capacity constraints, and why businesses cannot infinitely scale without bottlenecks.",
+            "Inflation": "Inflation is the sustained increase in the general price level of goods and services in an economy over a period of time, resulting in a loss of purchasing power. It is measured by indices like the Consumer Price Index (CPI) or Producer Price Index (PPI). Moderate inflation (around 2%) is considered healthy as it encourages spending and investment. However, hyperinflation (extremely high and accelerating) can destroy savings and destabilize economies. Inflation is primarily driven by demand-pull factors (excess demand) or cost-push factors (rising production costs).",
+            "Gross Domestic Product (GDP)": "Gross Domestic Product (GDP) is the total monetary or market value of all final goods and services produced within a country's borders in a specific time period (usually quarterly or annually). It serves as the primary indicator of an economy's size and health. GDP can be calculated via three approaches: expenditure (sum of consumption, investment, government spending, and net exports), production (sum of value-added at each stage of production), or income (sum of all incomes earned). While GDP is a broad measure of economic activity, it does not capture income inequality, environmental degradation, or non-market transactions like household labor.",
+            "Unemployment": "Unemployment occurs when individuals who are actively seeking work are unable to find employment. It is a lagging indicator of economic health and is classified into three main types: frictional (short-term transition between jobs), structural (skills mismatch, e.g., automation replacing jobs), and cyclical (due to economic downturns/recessions). The unemployment rate is a closely watched statistic, but it does not capture underemployment (part-time workers seeking full-time hours) or discouraged workers who have stopped looking. High unemployment leads to lost output, social unrest, and increased government spending on welfare.",
+            "Business Cycle": "The business cycle refers to the natural fluctuations in economic activity over time, characterized by periods of expansion (boom), peak, contraction (recession), and trough (recovery). These cycles are driven by changes in aggregate demand, investment, consumer confidence, and external shocks (e.g., oil crises, pandemics). During expansions, employment rises and inflation may increase; during recessions, output falls and unemployment rises. Governments use fiscal and monetary policies to moderate these fluctuations, aiming to smooth out the extremes and maintain stable long-term growth.",
+            "Budgeting": "Budgeting is the systematic process of creating a plan to allocate one's income toward expenses, savings, and debt repayment over a specific period. It is the cornerstone of personal financial management and business operational planning. A zero-based budget allocates every dollar of income to a specific category, while the 50/30/20 rule suggests allocating 50% to needs, 30% to wants, and 20% to savings/debt. Effective budgeting provides financial visibility, reduces stress, prevents overspending, and helps achieve long-term goals like buying a house or retiring comfortably.",
+            "Credit and Debt": "Credit is the ability to borrow money with a promise of future repayment, while debt is the actual obligation incurred. Used responsibly, credit can be a powerful tool for wealth building—funding education, real estate, or business expansion. However, mismanaged debt (e.g., high-interest credit cards) can lead to a debt spiral that destroys financial health. Creditworthiness is measured by credit scores, which influence interest rates and borrowing capacity. Understanding the trade-offs between good debt (appreciating assets) and bad debt (depreciating consumption) is critical.",
+            "Compound Interest": "Compound interest is the interest calculated on the initial principal, which also includes all accumulated interest from previous periods. Often called the 'eighth wonder of the world' by Albert Einstein, it is the engine behind long-term wealth accumulation. A small investment today, given enough time and a reasonable rate of return, can grow exponentially due to compound interest. The formula depends on the initial principal, the interest rate, and the frequency of compounding. This principle underscores the importance of starting to save and invest early in life.",
+            "Emergency Fund": "An emergency fund is a dedicated cash reserve set aside to cover unexpected financial shocks, such as medical emergencies, job loss, or urgent car repairs. Financial advisors typically recommend saving 3 to 6 months' worth of living expenses. This fund acts as a crucial buffer that prevents individuals from falling into high-interest debt (e.g., credit cards) during crises. It is the first line of defense in personal financial planning and should be kept in highly liquid, low-risk accounts, separate from regular savings or investment portfolios.",
+            "Insurance": "Insurance is a financial contract (policy) that transfers the risk of a large financial loss from an individual to an insurance company in exchange for regular premium payments. It operates on the principle of risk pooling, where many policyholders contribute premiums, creating a pool of funds that compensates the few who experience covered losses. Major types include life, health, auto, homeowners, and disability insurance. Insurance is essential for financial protection, as it prevents catastrophic events from wiping out personal savings or causing bankruptcy.",
+            "Taxation": "Taxation is the compulsory financial contribution imposed by governments on individuals and corporations to fund public services (e.g., infrastructure, education, defense). Major forms include income tax (tax on earnings), sales tax (tax on consumption), corporate tax (tax on business profits), and capital gains tax (tax on investment profits). Tax systems can be progressive (higher earners pay a higher percentage) or regressive (lower earners bear a larger burden). Understanding taxation is critical for personal financial planning, as it directly impacts net income and investment returns.",
+            "Stocks / Equities": "Stocks (also called equities) represent fractional ownership in a corporation. When you buy a stock, you become a shareholder and own a piece of the company's assets and earnings. Shareholders benefit through capital appreciation (increase in stock price) and dividends (periodic profit-sharing). Stocks are traded on exchanges like the NYSE or NASDAQ. Historically, equities have generated the highest average returns among major asset classes over the long term, but they are also volatile and carry significant short-term risk.",
+            "Bonds / Fixed Income": "Bonds are fixed-income debt securities where an investor lends money to an entity (government, municipality, or corporation) for a defined period at a fixed or variable interest rate. In return, the issuer promises to pay regular coupon interest and repay the principal (face value) at maturity. Bonds are generally considered safer than stocks but offer lower returns. They are sensitive to interest rate changes; when rates rise, existing bond prices fall. Bonds are crucial for portfolio diversification, providing stability and income during stock market downturns.",
+            "Consumer Behavior": "Consumer behavior is the interdisciplinary study of how individuals, groups, and organizations select, buy, use, and dispose of goods, services, ideas, or experiences to satisfy their needs and desires. It draws from psychology, sociology, and economics to understand decision-making processes. Factors influencing consumer behavior include cultural norms, social class, psychological biases, marketing stimuli, and personal preferences. Understanding consumer behavior is critical for businesses to design effective marketing strategies, create compelling value propositions, and predict market trends.",
+            "Branding & Brand Equity": "Branding is the marketing practice of creating a unique name, design, or symbol that identifies and differentiates a product from its competitors. Brand equity refers to the commercial value derived from consumer perception of the brand name, rather than the product itself. High brand equity leads to customer loyalty, premium pricing, and competitive advantages (e.g., Apple, Nike). Building strong brands requires consistent quality, emotional connection, and clear positioning. Brand equity is considered an intangible asset on a company's balance sheet.",
+            "Commercial vs Investment Banks": "Commercial banks primarily serve individuals and small businesses, offering deposit accounts (checking, savings), loans (mortgages, auto), and basic financial services. Investment banks, on the other hand, cater to large corporations and institutional investors, providing underwriting (IPOs), advisory services (M&A), trading, and asset management. The 2008 financial crisis highlighted the risks of mixing these activities, leading to regulations like the Volcker Rule which restricts banks from engaging in proprietary trading.",
+            "Credit Unions": "Credit unions are member-owned, non-profit financial cooperatives that provide traditional banking services to their members. Unlike banks, which are profit-driven and answer to shareholders, credit unions return profits to members in the form of lower interest rates on loans, higher yields on savings, and reduced fees. Membership is typically based on a common bond, such as geographic location, employer, or affiliation. They are insured by the National Credit Union Administration (NCUA) in the US, offering a safer, community-focused alternative to commercial banks.",
+            // ---- INTERMEDIATE ----
+            "Elasticity (Economics)": "Price elasticity of demand measures the responsiveness of the quantity demanded of a good to a change in its price. If a small price change causes a large change in demand, the product is elastic (e.g., luxury cars). If demand barely changes, it is inelastic (e.g., insulin, gasoline). Elasticity is critical for pricing strategy, tax incidence analysis, and understanding consumer welfare. Factors influencing elasticity include availability of substitutes, necessity vs. luxury, and the time horizon (demand becomes more elastic over time as consumers adjust).",
+            "Marginal Utility": "Marginal utility is the additional satisfaction (utility) a consumer gains from consuming one more unit of a good or service. The law of diminishing marginal utility states that as a person consumes more units of a good, the additional satisfaction from each subsequent unit decreases. This principle explains why consumers are willing to pay less for additional units (demand curves slope downward) and is foundational to the theory of consumer choice. It also underpins the concept of diminishing returns and informs pricing and marketing strategies.",
+            "Monopoly": "A monopoly is a market structure characterized by a single seller dominating the entire market for a product or service with no close substitutes. Barriers to entry are extremely high (e.g., patents, exclusive resources, government regulation). Monopolies are price makers, not price takers, and can set prices above the competitive equilibrium to maximize profits, leading to deadweight loss in the market. Governments regulate natural monopolies (utilities) and enforce antitrust laws to prevent monopolistic practices that harm consumers.",
+            "Oligopoly": "An oligopoly is a market structure dominated by a small number of large firms. Examples include the airline, telecommunication, and automotive industries. Firms in an oligopoly are interdependent; each firm's decisions regarding price or output significantly affect its competitors. This leads to strategic behavior, including collusion (forming cartels like OPEC), price leadership, and non-price competition (advertising, product differentiation). The market is characterized by high barriers to entry and the potential for both intense competition and tacit cooperation.",
+            "Perfect Competition": "Perfect competition is a theoretical market structure that serves as a benchmark for economic efficiency. It requires many buyers and sellers, identical (homogeneous) products, perfect information, and free entry/exit from the market. In this environment, firms are price takers and cannot influence the market price. The long-run equilibrium results in zero economic profit (normal profit) and maximum efficiency (productive and allocative). While rare in reality, agriculture and some online commodities come closest to this ideal.",
+            "Economies of Scale": "Economies of scale are cost advantages that arise from increased output levels. As production scales up, the average cost per unit falls due to factors like bulk purchasing of raw materials, specialization of labor, and the efficient use of fixed capital. This creates a barrier to entry for smaller competitors. However, beyond a certain point, diseconomies of scale can occur due to managerial inefficiency, communication breakdowns, and coordination challenges, causing the average cost per unit to rise.",
+            "Production Possibility Frontier (PPF)": "The Production Possibility Frontier (PPF) is a curve that illustrates the maximum feasible output combinations of two goods or services that an economy can produce, given its available resources and technology. It visualizes the concept of scarcity, trade-offs, and opportunity cost. Points inside the curve represent inefficiency (underutilized resources), while points on the curve indicate efficiency. Shifts outward in the PPF represent economic growth, driven by technological advances, capital accumulation, or an increase in the labor force.",
+            "Externalities": "Externalities are the positive (beneficial) or negative (harmful) side effects of production or consumption that affect third parties not directly involved in the transaction. A classic example of a negative externality is pollution from a factory, which imposes health and environmental costs on society. A positive externality is education, which benefits the broader community through a more skilled workforce. Governments address negative externalities through taxes (Pigouvian tax) and regulations, and subsidize positive externalities to achieve socially optimal outcomes.",
+            "Price Discrimination": "Price discrimination occurs when a firm charges different prices for the same or similar product to different groups of consumers, where the price differences are not based on cost differences. It requires the firm to have market power, the ability to segment consumers (based on willingness to pay), and the ability to prevent resale. Examples include student discounts, airline ticket pricing (business vs. leisure travelers), and geographic pricing. While it maximizes firm profits, it can also increase consumer surplus for some segments and enhance market efficiency.",
+            "Sunk Cost Fallacy": "The sunk cost fallacy is a cognitive bias where people continue investing in a losing project or decision due to the resources (time, money, effort) already committed, rather than evaluating it based on future prospects. Economically, sunk costs are irretrievable and should be ignored in rational decision-making. This bias explains why businesses persist with failing projects, individuals hold onto losing stocks, and people stay in unhappy relationships. Overcoming this bias requires focusing on marginal costs and benefits, rather than past investments.",
+            "Aggregate Demand & Supply": "The Aggregate Demand (AD) and Aggregate Supply (AS) model is the primary framework used to analyze macroeconomic fluctuations. AD represents the total demand for goods and services in an economy at a given price level and time period (C + I + G + NX). AS represents the total supply of goods and services. The interaction of AD and AS determines the economy's price level and real GDP. Shifts in AD (e.g., due to consumer confidence) or AS (e.g., due to oil price shocks) cause business cycles and inflation/deflation dynamics.",
+            "Stagflation": "Stagflation is a highly undesirable economic condition characterized by stagnant economic growth, high unemployment, and high inflation occurring simultaneously. It contradicts the traditional Phillips Curve relationship, which posits an inverse trade-off between inflation and unemployment. Stagflation was famously observed in the 1970s following oil price shocks. It presents a policy dilemma because expansionary measures to combat unemployment can worsen inflation, while contractionary measures to fight inflation can deepen unemployment.",
+            "Phillips Curve": "The Phillips Curve is an economic model describing an inverse relationship between the rate of unemployment and the rate of inflation in an economy. In the short run, policymakers face a trade-off: to achieve lower unemployment, they may accept higher inflation (and vice versa). However, in the long run, this trade-off disappears, and unemployment returns to its 'natural rate' (the Non-Accelerating Inflation Rate of Unemployment - NAIRU), rendering long-term inflation expectations the key determinant of actual inflation.",
+            "Multiplier Effect": "The multiplier effect is a macroeconomic concept where an initial injection of spending (e.g., government infrastructure investment, tax cuts, or exports) leads to a larger, amplified increase in the total national income (GDP) and employment. This occurs because the initial spending becomes someone else's income, which they then spend on goods/services, creating a ripple effect through the economy. The size of the multiplier depends on the marginal propensity to consume (MPC) and the marginal propensity to import; it is calculated as 1 / (1 - MPC).",
+            "Fiscal Policy": "Fiscal policy is the government's use of taxation and public spending to influence the economy. It is used alongside monetary policy to manage aggregate demand and achieve macroeconomic objectives such as full employment, price stability, and economic growth. Expansionary fiscal policy (cutting taxes, increasing spending) is used during recessions to stimulate demand. Contractionary fiscal policy (raising taxes, cutting spending) is used to cool down an overheating economy and combat inflation.",
+            "Monetary Policy": "Monetary policy refers to the actions undertaken by a nation's central bank to control the money supply and achieve macroeconomic goals like controlling inflation, consumption, growth, and liquidity. It operates through three main tools: open market operations (buying/selling government securities), the discount rate (interest rate charged to commercial banks), and reserve requirements (the amount of reserves banks must hold). Expansionary monetary policy lowers interest rates to encourage borrowing and investment; contractionary policy raises rates to curb inflation.",
+            "Central Bank": "A central bank is the apex financial institution responsible for overseeing a nation's monetary system, issuing currency, and regulating the banking industry. It acts as the lender of last resort to commercial banks during financial crises to maintain systemic stability. Unlike commercial banks, central banks do not deal with the general public. Key examples include the Federal Reserve (US), European Central Bank (ECB), Bank of England, and Bank of Japan. Their primary mandate typically revolves around price stability and full employment.",
+            "Balance Sheet": "A balance sheet is a financial statement that provides a snapshot of a company's financial position at a specific point in time. It is based on the fundamental accounting equation: Assets = Liabilities + Shareholders' Equity. Assets are resources owned (cash, inventory, property). Liabilities are obligations owed (loans, accounts payable). Equity is the residual interest of the owners. Analyzing the balance sheet helps investors assess a company's liquidity, solvency, and financial flexibility, and is crucial for credit analysis.",
+            "Income Statement": "The income statement (also known as the profit and loss statement) reports a company's financial performance over a specific accounting period (quarterly or annually). It summarizes revenues (sales) and expenses (cost of goods sold, operating expenses, interest, taxes) to determine net income (profit or loss). Key metrics include gross profit (revenue - COGS), operating profit (EBIT), and net profit (bottom line). The income statement is essential for evaluating profitability, operational efficiency, and the underlying drivers of business growth.",
+            "Mortgages": "A mortgage is a type of loan used to finance the purchase of real estate, where the property itself serves as collateral for the loan. Mortgages are typically amortized over long periods (e.g., 15, 20, or 30 years), meaning the borrower makes regular payments comprising both principal and interest. The interest rate can be fixed (constant over the loan term) or adjustable (variable, tied to an index). Understanding the amortization schedule, interest costs, and the impact of down payments is critical for personal wealth building, as real estate is a primary asset for most individuals.",
+            "Net Worth & Cash Flow": "Net worth is the difference between a person's or entity's total assets (what they own) and total liabilities (what they owe). It is a comprehensive measure of financial health and wealth. Cash flow, on the other hand, measures the net amount of cash and cash-equivalents being transferred into (inflows) and out of (outflows) an individual's or business's accounts over a specific period. Positive cash flow allows for reinvestment, savings, and debt reduction, while negative cash flow leads to borrowing and potential insolvency.",
+            "Dividend Policy": "Dividend policy refers to the strategy a company uses to decide how much of its earnings will be distributed to shareholders as dividends versus retained for reinvestment in the business (retained earnings). There are several theories, including the residual approach (dividends paid after investment needs are met), the dividend irrelevance theory (Miller-Modigliani), and the bird-in-hand theory (dividends are less risky than capital gains). The decision impacts shareholder perceptions, stock valuation, and the company's ability to fund future growth.",
+            "Market Capitalization": "Market Capitalization (Market Cap) is the total market value of a company's outstanding shares of stock. It is calculated by multiplying the current share price by the total number of shares outstanding. Companies are typically categorized as large-cap ($10B+), mid-cap ($2B - $10B), or small-cap ($300M - $2B). Market cap is a primary factor in constructing investment portfolios, as it influences risk profiles (small-caps are more volatile) and is a core component of index weighting strategies (e.g., S&P 500 is market-cap weighted).",
+            "Book Value vs. Market Value": "Book value is the net value of a company's assets as recorded on the balance sheet, calculated as total assets minus total liabilities (essentially shareholders' equity). Market value is the current stock price multiplied by shares outstanding, reflecting what investors are willing to pay for the company. The Price-to-Book (P/B) ratio compares these two figures. A P/B > 1 indicates that the market believes the company has future growth potential or superior intangible assets (brand, patents), while a P/B < 1 may indicate the market believes the company is distressed or undervalued.",
+            "Marketing Mix (4Ps)": "The Marketing Mix is a foundational business framework that outlines the key elements of a marketing strategy. It consists of the 4 Ps: Product (the good or service being offered), Price (how much customers pay), Place (the distribution channels and locations where it's sold), and Promotion (advertising, public relations, sales strategies). This framework helps businesses align their marketing efforts with customer needs and competitive pressures, ensuring a cohesive value proposition that drives sales and builds brand loyalty.",
+            "E-commerce & Digital Commerce": "E-commerce refers to the buying and selling of goods or services using the internet, and the transfer of money and data to execute these transactions. It encompasses a range of business models including Business-to-Consumer (B2C, e.g., Amazon), Business-to-Business (B2B, e.g., Alibaba), and Consumer-to-Consumer (C2C, e.g., eBay). The rise of digital commerce has revolutionized retail, lowering entry barriers for startups, providing unprecedented consumer convenience, and enabling data-driven personalization through algorithms.",
+            "Retail Management": "Retail management is the process of overseeing the day-to-day operations of a retail establishment, whether brick-and-mortar or online. It encompasses inventory management (ensuring the right stock levels), visual merchandising (store layout and display), sales staff management, customer relationship management (CRM), and performance analysis. The ultimate goal is to maximize sales and profitability while delivering a positive customer experience. With the rise of omnichannel retail, managing consistent experiences across physical and digital touchpoints is critical.",
+            "Distribution Channels": "A distribution channel (or supply chain) is the path a product takes from the manufacturer to the end consumer. Channels can be direct (manufacturer to consumer, e.g., Tesla) or indirect (involving intermediaries like wholesalers, distributors, or retailers). Selecting the right distribution strategy is crucial for market coverage, cost control, and brand image. Direct channels offer higher margins and control but require infrastructure, while indirect channels provide wider reach and efficiency through established networks.",
+            "Franchising": "Franchising is a business model where a franchisor (the original business owner) licenses its brand, business model, and operating procedures to independent operators (franchisees) in exchange for an initial fee and ongoing royalties. This strategy enables rapid expansion using the capital and motivation of local entrepreneurs. Examples include McDonald's, Subway, and 7-Eleven. Franchisees benefit from an established brand and proven playbook, but face strict operational controls and ongoing fees.",
+            "International Trade": "International trade is the exchange of capital, goods, and services across international borders. It is driven by the principle of comparative advantage, where countries specialize in producing goods they can produce most efficiently and trade for others. International trade increases consumer choice, lowers prices through competition, and fosters economic development. However, it also leads to concerns about job displacement in import-competing industries, income inequality, and national security (supply chain dependencies).",
+            "Tariff": "A tariff is a tax or duty imposed by a government on imported goods. Tariffs are typically used to protect domestic industries from foreign competition by making imports more expensive, to generate government revenue, or to retaliate against unfair trade practices. While tariffs protect domestic jobs and industries, they often lead to higher consumer prices, reduced efficiency (since resources are not allocated optimally), and can spark trade wars that harm global economic growth.",
+            "Exchange Rate": "An exchange rate is the rate at which one currency can be exchanged for another. It is determined by the foreign exchange market (Forex) and fluctuates based on supply and demand, interest rate differentials, inflation expectations, and geopolitical stability. Exchange rates are crucial for international trade, tourism, and investment. A strong currency makes imports cheaper but exports more expensive; a weak currency does the opposite, boosting export competitiveness.",
+            "Comparative Advantage": "Comparative advantage is a core principle of international trade introduced by David Ricardo. It states that a country should specialize in producing and exporting goods in which it has a lower opportunity cost of production than its trading partners, even if it is not the absolute most efficient producer. By specializing and trading, all countries can achieve higher levels of consumption and welfare than if they tried to produce everything themselves. This is the primary economic rationale for free trade.",
+            "Absolute Advantage": "Absolute advantage is the ability of a country, individual, or firm to produce more of a good or service using the same amount of resources as others. It was first described by Adam Smith. While absolute advantage makes a country efficient, it is not sufficient to explain trade patterns. For example, a country might have an absolute advantage in both computers and textiles, but it still benefits from specializing in the one where its advantage is greatest (comparative advantage).",
+            "World Trade Organization (WTO)": "The World Trade Organization (WTO) is an international organization that regulates and facilitates trade between nations. Established in 1995, it replaced the General Agreement on Tariffs and Trade (GATT). The WTO provides a framework for negotiating trade agreements, resolving trade disputes (through its Dispute Settlement Body), and monitoring national trade policies. Its core principles are non-discrimination (Most-Favored-Nation and National Treatment), reciprocity, and transparency. It aims to lower trade barriers and promote global economic integration.",
+            "Free Trade vs. Protectionism": "Free trade is the policy of allowing imports and exports with minimal to no government intervention, such as tariffs or quotas. Proponents argue it leads to efficient resource allocation, lower consumer prices, and innovation through competition. Protectionism is the opposite—using trade barriers to protect domestic industries from foreign competition. Protectionists argue it saves jobs, protects fledgling industries, and ensures national security. The debate between these philosophies has been central to economic policy for centuries.",
+            "Fractional Reserve Banking": "Fractional reserve banking is a banking system where banks hold only a fraction of their depositors' funds as reserves (cash or central bank deposits) and lend out the remainder to borrowers. This system allows banks to create credit (money) out of thin air, dramatically expanding the money supply. However, it creates the risk of bank runs if depositors collectively demand their funds simultaneously. Central banks act as lenders of last resort and set reserve requirements to maintain stability.",
+            "Money Multiplier": "The money multiplier is the maximum amount of new commercial bank money that can be generated by a given unit of central bank money (reserves). It is calculated as 1 / reserve requirement ratio. For example, if the reserve ratio is 10%, the money multiplier is 10, meaning a $1 increase in reserves can theoretically increase the money supply by $10 through the cycle of lending and re-depositing. In reality, the multiplier is often lower due to excess reserves and leakage to cash holdings.",
+            "Cryptocurrency & Blockchain": "Cryptocurrency is a digital or virtual currency that uses cryptography for security and operates on decentralized networks based on blockchain technology. Blockchain is a distributed ledger that records all transactions across a network of computers, ensuring transparency, immutability, and security without the need for a central authority. Bitcoin, launched in 2009, was the first cryptocurrency. The rise of cryptocurrencies challenges traditional financial systems, enabling decentralized finance (DeFi), smart contracts, and new asset classes, but also faces regulatory hurdles and high volatility.",
+            // ---- ADVANCED (Short fallbacks, though Wikipedia usually covers these well) ----
+            "Public Goods & Market Failure": "Public goods are commodities or services that are non-excludable and non-rivalrous—meaning one person's consumption does not reduce availability to others, and it is impossible to prevent anyone from using them (e.g., national defense, clean air, street lighting). This unique nature leads to the free-rider problem, where individuals benefit without paying, causing private markets to under-produce these goods. This is a classic example of market failure, necessitating government intervention to finance and provide public goods through taxation to achieve socially optimal outcomes.",
+            "Quantitative Easing": "Quantitative Easing (QE) is an unconventional monetary policy tool used by central banks to stimulate the economy when traditional monetary policy (lowering short-term interest rates) becomes ineffective. It involves the large-scale purchase of longer-term government bonds and other securities from the open market to inject liquidity directly into the financial system. This lowers long-term interest rates, encourages borrowing and investment, and supports asset prices. However, QE carries risks including potential asset bubbles, wealth inequality, and long-term inflationary pressures that must be carefully managed by central banks.",
+            "Liquidity Trap": "A liquidity trap is a macroeconomic scenario where interest rates are near zero (or the lower bound) and savings rates are high, rendering conventional monetary policy powerless. In this environment, people hold onto cash rather than investing or spending, because they expect deflation or economic stagnation. The central bank cannot stimulate the economy further by cutting rates. This situation often occurs during severe recessions and debt-deflation cycles. Policy solutions typically include aggressive fiscal policy (government spending) and unconventional tools like quantitative easing.",
+            "Purchasing Power Parity (PPP)": "Purchasing Power Parity (PPP) is an economic theory that states that in the long run, exchange rates between two countries should adjust so that an identical basket of goods and services costs the same in both countries, once expressed in a common currency. It is based on the 'law of one price' and is used to compare economic productivity and living standards across nations more accurately than nominal GDP, because PPP accounts for differences in price levels. The Big Mac Index is a famous informal measure of PPP.",
+            "Balance of Payments": "The Balance of Payments (BOP) is a systematic record of all economic transactions between a country's residents and the rest of the world over a specific period (quarterly or annually). It is divided into the Current Account (trade in goods, services, income, and transfers), the Capital Account (transfers of non-financial assets), and the Financial Account (investments, loans, and reserve assets). The BOP must always balance in accounting terms. A persistent current account deficit indicates a country is borrowing from abroad to finance consumption or investment.",
+            "Game Theory": "Game theory is the mathematical study of strategic interactions among rational decision-makers (players) where the outcome for each participant depends on the choices of all. It is widely used in economics to model competition, bargaining, auctions, and oligopolistic behavior. Key concepts include the Nash Equilibrium, dominant strategies, and the prisoner's dilemma. Game theory provides a formal framework for analyzing situations where individuals or firms must anticipate the actions of others, leading to insights about cooperation, conflict, and market power.",
+            "Nash Equilibrium": "The Nash Equilibrium, named after John Nash, is a fundamental concept in game theory where a set of strategies is stable because no player can improve their own payoff by unilaterally changing their strategy, assuming other players keep theirs unchanged. It is used to predict outcomes in strategic situations, from antitrust cases to international politics. While it identifies stable outcomes, it does not guarantee they are efficient or socially optimal. The concept is the foundation for modern economic analysis of market competition and bargaining.",
+            "Behavioral Economics": "Behavioral economics integrates insights from psychology into economic theory to explain why individuals often make irrational or suboptimal decisions that deviate from the 'rational actor' model. It challenges the classical assumption of perfect rationality by incorporating cognitive biases, heuristics, framing effects, and emotional influences. Concepts like loss aversion, the endowment effect, and hyperbolic discounting help explain saving habits, investment bubbles, and consumer behavior. The field has influenced policy via 'nudge' units that design choice architectures to improve welfare.",
+            "Efficient Market Hypothesis": "The Efficient Market Hypothesis (EMH) posits that financial markets are informationally efficient—meaning asset prices fully reflect all available information at any given time. Under this theory, it is impossible to consistently achieve returns above the market average on a risk-adjusted basis, as any new information is instantly incorporated into prices. The EMH has three forms: weak (past prices are irrelevant), semi-strong (public information is immediately priced), and strong (all information, including private, is priced). It underpins passive index investing but is debated given market anomalies.",
+            "Capital Asset Pricing Model (CAPM)": "The Capital Asset Pricing Model (CAPM) is a foundational financial model that establishes a linear relationship between the expected return of an asset and its systematic risk (beta), as measured by its covariance with the market portfolio. The formula is: Expected Return = Risk-Free Rate + Beta × (Market Return - Risk-Free Rate). CAPM is used to price risky securities and determine the cost of equity for companies. Despite its elegance and widespread use, it relies on strong assumptions and has faced empirical challenges.",
+            "Arbitrage": "Arbitrage is the practice of simultaneously buying and selling an asset in different markets to profit from temporary price discrepancies, with minimal to no risk. It acts as a self-correcting mechanism in financial markets, as arbitrageurs' actions (buying undervalued assets and selling overvalued ones) drive prices toward equilibrium. In efficient markets, arbitrage opportunities are fleeting and quickly exploited. High-frequency trading firms use sophisticated algorithms to detect and act on arbitrage opportunities in milliseconds, ensuring market efficiency.",
+            "Futures Contract": "A futures contract is a standardized legal agreement to buy or sell a specific quantity of a commodity, currency, or financial instrument at a predetermined price on a specified future date. It is traded on regulated exchanges, providing liquidity, price discovery, and risk management (hedging) for producers and consumers. Unlike options, futures obligate the holder to transact at expiration. They are commonly used in agriculture (corn, soybeans), energy (oil, natural gas), and financial markets (stock indices, interest rates).",
+            "Options (Finance)": "Financial options are derivative contracts that give the buyer the right, but not the obligation, to buy (call option) or sell (put option) an underlying asset at a specific strike price on or before a certain expiration date. Options are used for speculation, hedging, and income generation. The premium (price) of an option is determined by factors including the underlying asset's price, volatility, time to expiration, and interest rates. They are a core tool in modern portfolio management and risk management strategies.",
+            "Mergers and Acquisitions": "Mergers and Acquisitions (M&A) refer to the consolidation of companies through various types of financial transactions. A merger involves the mutual combination of two companies into one new entity, while an acquisition is the purchase of one company by another, where the acquiring firm absorbs the target. Motives include achieving economies of scale, expanding market share, gaining new technology (synergy), diversification, and eliminating competition. M&A is a complex field involving valuation, due diligence, and regulatory approval.",
+            "Econometrics": "Econometrics is the application of statistical and mathematical methods to economic data to test hypotheses, forecast future trends, and quantitatively analyze economic relationships. It combines economic theory, mathematics, and statistical inference to provide empirical content to economic models. Common methods include linear regression, time-series analysis, and instrumental variables. Econometrics is essential for policymakers, central banks, and businesses to evaluate the impact of policies, predict demand, and allocate resources efficiently.",
+            "Modern Portfolio Theory (MPT)": "Modern Portfolio Theory (MPT), pioneered by Harry Markowitz, is a mathematical framework for constructing a portfolio of assets to maximize expected return for a given level of risk, or conversely, minimize risk for a given level of expected return. It relies on diversification, as the risk of a portfolio (measured by standard deviation) is less than the weighted average risk of its individual components due to imperfect correlation. The efficient frontier represents the set of optimal portfolios that offer the highest expected return for a defined level of risk.",
+            "Sharpe Ratio": "The Sharpe Ratio is a widely used measure of risk-adjusted return, developed by Nobel laureate William Sharpe. It is calculated by subtracting the risk-free rate of return from the portfolio's expected return and then dividing by the portfolio's standard deviation (total risk). The ratio represents the additional return an investor receives for each unit of total risk taken. A higher Sharpe Ratio indicates better risk-adjusted performance. It is a key metric for comparing the efficiency of different investment strategies and funds.",
+            "Hedge Funds": "Hedge funds are alternative investment vehicles that pool capital from accredited investors and employ a wide range of strategies to generate high returns, often using leverage, derivatives, and short-selling. Unlike mutual funds, they are less regulated and can invest in illiquid assets. Strategies include long/short equity, global macro, event-driven, and quantitative trading. While they aim for absolute returns (positive returns regardless of market direction), they carry high fees and significant risk, and are often blamed for market volatility.",
+            "Private Equity & Venture Capital": "Private Equity (PE) and Venture Capital (VC) involve investing capital in private (non-publicly traded) companies. VC focuses on early-stage, high-growth startups in exchange for equity, financing innovation and technology. PE focuses on mature, established companies, often acquiring them to improve operations, reduce costs, and sell at a profit (through leveraged buyouts). Both are sources of long-term capital with illiquid investments, playing a crucial role in funding economic growth and corporate restructuring.",
+            "Initial Public Offering (IPO)": "An Initial Public Offering (IPO) is the process by which a private company offers its shares to the public for the first time on a stock exchange, transitioning from private ownership to a publicly traded company. It involves underwriting by investment banks, regulatory filings (SEC), and a roadshow to gauge investor interest. The IPO is a major milestone, providing the company with access to public capital for expansion, while also increasing transparency and liquidity. Pricing the IPO correctly is crucial to avoid leaving money on the table.",
+            "Retirement Accounts (401k/IRA)": "Retirement accounts such as 401(k)s and IRAs are tax-advantaged investment vehicles designed to encourage long-term savings for retirement. A 401(k) is employer-sponsored, often with matching contributions, allowing pre-tax contributions (tax-deferred growth). An IRA is an individual account with contribution limits. Roth variants allow after-tax contributions with tax-free withdrawals. Understanding these accounts is critical for personal financial planning, as they offer significant tax benefits and compound growth over decades, forming the bedrock of retirement security for most Americans.",
+            "Annuities": "An annuity is a financial contract between an individual and an insurance company, where the individual pays a lump sum or a series of payments in exchange for a guaranteed stream of income at a future date, typically during retirement. They are used to mitigate longevity risk (the risk of outliving one's savings). Types include fixed annuities (guaranteed rate), variable annuities (returns linked to market performance), and indexed annuities. While they provide financial security, they often carry high fees and complex terms.",
+            "Depreciation": "Depreciation is the systematic allocation of the cost of a tangible asset (e.g., machinery, vehicles, buildings) over its estimated useful life. It represents the wear and tear, obsolescence, and decline in value of the asset as it is used in revenue-generating activities. Methods include straight-line, declining balance, and units of production. Depreciation is a non-cash expense, reducing reported earnings for tax and accounting purposes, but it affects cash flows through tax savings (depreciation tax shield).",
+            "Supply Chain Management": "Supply Chain Management (SCM) is the integrated oversight of the flow of materials, information, and finances as they move from suppliers to manufacturers to wholesalers to retailers to consumers. It involves coordinating and optimizing activities like sourcing, procurement, production, logistics, and inventory management. Efficient SCM reduces costs, improves product quality, enhances customer satisfaction, and builds resilience against disruptions (e.g., geopolitical shocks, pandemics). The COVID-19 pandemic highlighted the critical importance of robust and agile supply chains.",
+            "Business Ethics & CSR": "Business Ethics and Corporate Social Responsibility (CSR) refer to a company's commitment to operate in a morally responsible manner that balances profit-making with positive contributions to society, the environment, and its stakeholders. This includes fair labor practices, environmental sustainability, anti-corruption measures, and community engagement. Strong ethics and CSR build brand trust, attract talent, and mitigate regulatory and reputational risks. However, critics argue that CSR can be performative (greenwashing) if not backed by genuine action.",
+            "Organizational Structure": "Organizational structure is the framework that defines how activities such as task allocation, coordination, and supervision are directed toward achieving an organization's goals. It determines hierarchy, reporting lines, and authority. Common structures include functional (grouped by specialization), divisional (grouped by product/region), matrix (hybrid), and flat (minimal hierarchy). The choice of structure impacts communication speed, decision-making efficiency, employee morale, and the company's ability to adapt to market changes.",
+            "Balance of Trade": "The Balance of Trade (BOT) is a component of the current account in the Balance of Payments, representing the difference between a country's total value of exports and its total value of imports over a specific period. A positive BOT (exports > imports) is a trade surplus, indicating a net exporter; a negative BOT is a trade deficit. While a persistent deficit may signal structural issues, it can also reflect a strong domestic economy with high consumption. The BOT significantly influences exchange rates and national debt.",
+            "Foreign Direct Investment (FDI)": "Foreign Direct Investment (FDI) is an investment made by a company or individual from one country into business interests located in another country, typically to establish a lasting interest or gain significant control (e.g., building factories, acquiring firms). Unlike portfolio investment (stocks, bonds), FDI implies a lasting managerial influence. It is a driver of economic development, transferring capital, technology, and skills to host countries. However, it also raises concerns about profit repatriation and potential loss of sovereignty.",
+            "Shadow Banking": "The shadow banking system refers to the collection of non-bank financial intermediaries that perform bank-like functions (lending, borrowing, and creating credit) but operate outside the traditional regulatory framework. Examples include hedge funds, money market funds, and structured investment vehicles (SIVs). While they provide alternative sources of credit and enhance market efficiency, they also pose systemic risks due to a lack of oversight, liquidity mismatches, and interconnectedness, which contributed to the 2008 financial crisis.",
+            "Repo Markets": "The repo (repurchase agreement) market is a short-term, collateralized lending market where financial institutions borrow cash by selling securities (usually government bonds) with an agreement to repurchase them at a slightly higher price the next day. The difference represents the interest rate. It is a vital source of short-term funding for banks and hedge funds, providing liquidity and enabling leverage. A disruption in the repo market, as seen in September 2019, can severely impact financial stability by squeezing liquidity across the system."
+        };
+
+        // ============================================================
+        // 4. RENDER CURRICULUM & BUILD FALLBACK MAP
+        // ============================================================
+        const container = document.getElementById('curriculumContainer');
+        const topicFallbackMap = {};
+        let totalTopics = 0;
+
+        function renderCurriculum() {
+            let html = '';
+            curriculumData.forEach(level => {
+                html += `
+                    <div class="level-header">
+                        ${level.level}
+                        <span class="badge">${level.badge}</span>
+                        <span style="flex:1; border-bottom: 1px solid rgba(255,255,255,0.05);"></span>
+                        <span style="color:#5A6488; font-size:0.8rem; font-family:'Inter';">${level.topics.length} concepts</span>
+                    </div>
+                    <div class="card-grid">
+                `;
+                level.topics.forEach(topic => {
+                    topicFallbackMap[topic.title] = topic.desc;
+                    totalTopics++;
+                    const catStr = topic.categories.join(' ');
+                    html += `
+                        <div class="glass-card" data-title="${topic.title}" data-categories="${catStr}">
+                            <div class="card-tag">${level.level}</div>
+                            <h3>${topic.title}</h3>
+                            <p>${topic.desc}</p>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            });
+            container.innerHTML = html;
+            document.getElementById('topicCounter').textContent = `${totalTopics} Concepts`;
+            filterCards('all');
+            attachCardListeners();
+        }
+
+        function attachCardListeners() {
+            document.querySelectorAll('.glass-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const title = this.dataset.title;
+                    openDetailModal(title);
+                });
+            });
+        }
+        renderCurriculum();
+
+        // ============================================================
+        // 5. NAVBAR FILTERING
+        // ============================================================
+        const navLinks = document.querySelectorAll('.nav-links span');
+
+        function filterCards(filter) {
+            const cards = document.querySelectorAll('.glass-card');
+            cards.forEach(card => {
+                const categories = card.dataset.categories.split(' ');
+                if (filter === 'all' || categories.includes(filter)) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                navLinks.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+                filterCards(this.dataset.filter);
+            });
+        });
+
+        // ============================================================
+        // 6. WIKIPEDIA + EXPANDED LOCAL FALLBACK LOGIC (FIXED)
+        // ============================================================
+        async function fetchWikipediaArticle(title) {
+            const url =
+                `https://en.wikipedia.org/w/api.php?action=query&prop=extracts&exintro&explaintext&redirects=1&titles=${encodeURIComponent(title)}&format=json&origin=*`;
+            try {
+                const response = await fetch(url);
+                const data = await response.json();
+                const pages = data.query.pages;
+                const pageId = Object.keys(pages)[0];
+                if (pageId === '-1') throw new Error('Not found on Wikipedia.');
+                const page = pages[pageId];
+                const extract = page.extract;
+                if (!extract || extract.trim().length === 0) throw new Error('Empty extract.');
+                const paragraphs = extract.split('\n\n').filter(p => p.trim().length > 0);
+                return { title: page.title, paragraphs };
+            } catch (error) {
+                console.warn('Wikipedia fetch failed for:', title);
+                // 1. Check the EXPANDED fallback map first
+                const expandedLocal = EXPANDED_FALLBACKS[title];
+                if (expandedLocal) {
+                    let finalParagraphs = [];
+                    // Split by newline if present, else split into 2 logical paragraphs
+                    if (expandedLocal.includes('\n')) {
+                        finalParagraphs = expandedLocal.split('\n').filter(p => p.trim().length > 0);
+                    } else {
+                        // Break into roughly 2 paragraphs based on length (around 300 chars)
+                        const midPoint = Math.floor(expandedLocal.length / 2);
+                        const firstBreak = expandedLocal.indexOf('. ', midPoint);
+                        if (firstBreak !== -1) {
+                            finalParagraphs.push(expandedLocal.substring(0, firstBreak + 1).trim());
+                            finalParagraphs.push(expandedLocal.substring(firstBreak + 2).trim());
+                        } else {
+                            finalParagraphs = [expandedLocal];
+                        }
+                    }
+                    return {
+                        title: title,
+                        paragraphs: finalParagraphs.length > 0 ? finalParagraphs : [expandedLocal],
+                        isFallback: true
+                    };
+                } else {
+                    // 2. Ultimate fallback to the short card description
+                    const shortDesc = topicFallbackMap[title] || "A core concept in commerce, finance, and economics. For deeper study, check your internet connection or search for related terms.";
+                    return {
+                        title: title,
+                        paragraphs: [shortDesc, "This is a locally stored explanation to ensure uninterrupted learning while building this portfolio project."],
+                        isFallback: true
+                    };
+                }
+            }
+        }
+
+        // ============================================================
+        // 7. MODAL CONTROLLER
+        // ============================================================
+        const modal = document.getElementById('detailModal');
+        const modalContent = document.getElementById('modalContent');
+        const closeBtn = document.getElementById('modalCloseBtn');
+
+        async function openDetailModal(title) {
+            modal.classList.add('active');
+            modalContent.innerHTML = `
+                <div class="loading-spinner">
+                    <div class="spinner"></div>
+                    <span>Deciphering "${title}"...</span>
+                </div>
+            `;
+            try {
+                const data = await fetchWikipediaArticle(title);
+                let contentHtml = `<h2>${data.title}</h2><div class="content">`;
+                data.paragraphs.forEach(p => { contentHtml += `<p>${p}</p>`; });
+                if (data.isFallback) {
+                    contentHtml += `<div class="fallback-note">ℹ️ Powered by the ÆTHER local knowledge base (expanded college-level edition).</div>`;
+                }
+                contentHtml += `</div>`;
+                modalContent.innerHTML = contentHtml;
+            } catch (error) {
+                modalContent.innerHTML = `
+                    <h2>${title}</h2>
+                    <div class="content error-text">
+                        <p>⚠️ Could not retrieve detailed data.</p>
+                        <p style="font-size:0.9rem; color:#8892B0;">${error.message}</p>
+                    </div>
+                `;
+            }
+        }
+
+        closeBtn.addEventListener('click', () => modal.classList.remove('active'));
+        modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('active'); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') modal.classList.remove('active'); });
+
+        // ============================================================
+        // 8. LIVE SEARCH
+        // ============================================================
+        const searchInput = document.getElementById('searchInput');
+        const searchBtn = document.getElementById('searchBtn');
+        const dropdown = document.getElementById('searchDropdown');
+
+        async function performSearch(query) {
+            if (query.length < 2) { dropdown.classList.remove('active'); return; }
+            const url =
+                `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&format=json&origin=*`;
+            try {
+                const res = await fetch(url);
+                const data = await res.json();
+                const results = data.query.search;
+                if (results.length === 0) {
+                    dropdown.innerHTML = `<div class="result-item" style="cursor:default; color:#5A6488;">No results.</div>`;
+                    dropdown.classList.add('active');
+                    return;
+                }
+                let html = '';
+                results.slice(0, 8).forEach(item => {
+                    html += `<div class="result-item" data-title="${item.title}">${item.title} <small>📄 ${item.wordCount} words</small></div>`;
+                });
+                dropdown.innerHTML = html;
+                dropdown.classList.add('active');
+                dropdown.querySelectorAll('.result-item').forEach(el => {
+                    el.addEventListener('click', function() {
+                        const title = this.dataset.title;
+                        searchInput.value = title;
+                        dropdown.classList.remove('active');
+                        openDetailModal(title);
+                    });
+                });
+            } catch (e) {
+                dropdown.innerHTML = `<div class="result-item" style="cursor:default; color:#FF6B6B;">Search failed.</div>`;
+                dropdown.classList.add('active');
+            }
+        }
+
+        searchInput.addEventListener('input', (e) => performSearch(e.target.value));
+        searchBtn.addEventListener('click', () => {
+            const val = searchInput.value.trim();
+            if (val) { dropdown.classList.remove('active'); openDetailModal(val); }
+        });
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                const val = searchInput.value.trim();
+                if (val) { dropdown.classList.remove('active'); openDetailModal(val); }
+            }
+        });
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.search-wrapper')) dropdown.classList.remove('active');
+        });
+
+        console.log(`ÆTHER · 7 Pillars (Complete Edition) loaded with ${totalTopics} concepts.`);
+        console.log('✅ Expanded college-level fallbacks integrated for ALL topics.');
+    </script>
+</body>
+</html>
